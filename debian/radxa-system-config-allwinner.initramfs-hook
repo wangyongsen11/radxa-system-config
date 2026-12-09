@@ -1,0 +1,21 @@
+#!/bin/sh
+set -e
+
+case "${1:-}" in
+    prereqs)
+        exit 0
+        ;;
+esac
+
+. /usr/share/initramfs-tools/hook-functions
+
+# Early kernel module requests can precede /init mounting sysfs, so kmod
+# cannot detect kernel decompression support and needs its XZ fallback.
+found=false
+for library in /usr/lib/*-linux-gnu/liblzma.so.5; do
+    [ -r "$library" ] || continue
+    copy_exec "$library"
+    found=true
+done
+
+[ "$found" = true ] || { echo "Missing liblzma.so.5" >&2; exit 1; }

@@ -20,6 +20,8 @@ Package: radxa-system-config-allwinner
 Architecture: all
 Priority: optional
 Depends: radxa-system-config,
+         initramfs-tools,
+         liblzma5,
          parole,
          ${misc:Depends},
 Description: Allwinner system config files
